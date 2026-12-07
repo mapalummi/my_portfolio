@@ -63,6 +63,16 @@
         required
       ></textarea>
     </label>
+    <input
+      class="honeypot"
+      [(ngModel)]="contactData.website"
+      type="text"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
     <div class="privacy-label">
       <input
         [(ngModel)]="contactData.privacyAccepted"
