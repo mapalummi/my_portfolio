@@ -47,10 +47,6 @@ export class ChatbotComponent implements OnInit, AfterViewChecked, OnDestroy {
   showButton: boolean = false;
   private greetingShown = false;
 
-  // LOCALHOST:
-  // private readonly webhookUrl =
-  //   'https://n8n.marcopalummieri.de/webhook/138e6ea1-ec82-4503-9126-0f74d9b88a99/chat';
-  // LIVE:
   private readonly webhookUrl = 'chat-limit-proxy.php';
 
   // NEU:

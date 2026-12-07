@@ -33,6 +33,8 @@ export class ContactformComponent {
     email: '',
     message: '',
     privacyAccepted: false,
+    /** Honeypot: stays empty for humans, bots tend to fill it. Checked in sendMail.php. */
+    website: '',
   };
 
   /** If true, disables live mail sending and only shows the success dialog. */

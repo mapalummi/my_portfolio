@@ -219,3 +219,12 @@ form {
   text-align: right;
   width: 100%;
 }
+
+// Hidden from humans but still in the DOM, so bots fill it in
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
