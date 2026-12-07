@@ -44,3 +44,6 @@ Thumbs.db
 # PHP secrets & runtime data
 /src/app/config.php
 rate-limit-data/
+
+# Deploy credentials
+.env.deploy
