@@ -1,5 +1,7 @@
-// Shared mixins only – this file must not output CSS, so components can import it
-// without duplicating the global styles.
+// Shared SCSS variables and mixins only – this file must not output CSS, so components
+// can import it without duplicating the global styles.
+
+$container-max-width: 1440px;
 
 @mixin responsive-image-size(
   $base-size,

@@ -1,82 +1,53 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject } from 'rxjs';
+import { Language } from './language.model';
+
+const LANGUAGE_STORAGE_KEY = 'selectedLanguage';
 
 /**
- * LanguageService manages the application's language state.
- * Provides methods to switch languages, persist selection, and observe language changes.
+ * Holds the current UI language, persists the visitor's choice
+ * and keeps translations and <html lang> in sync.
  */
 @Injectable({
   providedIn: 'root',
 })
 export class LanguageService {
-  /** Key used for storing the selected language in localStorage. */
-  private readonly STORAGE_KEY = 'selectedLanguage';
-  /** Subject tracking whether English is currently selected. */
-  private isEnglishSubject = new BehaviorSubject<boolean>(false);
-  /** Observable for components to react to language changes. */
-  public isEnglish$ = this.isEnglishSubject.asObservable();
+  private readonly translate = inject(TranslateService);
   private readonly document = inject(DOCUMENT);
 
-  /**
-   * Creates an instance of LanguageService.
-   * Initializes the language based on localStorage or defaults to English.
-   * @param translate Service for handling translations.
-   */
-  constructor(private translate: TranslateService) {
-    this.initializeLanguage();
+  private readonly currentLanguage = signal<Language>(this.readStoredLanguage());
+
+  /** Read-only, so the language can only change through setEnglish()/setGerman(), which also persist it. */
+  readonly language = this.currentLanguage.asReadonly();
+  readonly isEnglish = computed(() => this.currentLanguage() === 'en');
+
+  constructor() {
+    this.applyLanguage(this.currentLanguage());
   }
 
-  /**
-   * Initializes the language from localStorage or defaults to German.
-   * Sets the translation service and updates the subject.
-   * @private
-   */
-  private initializeLanguage(): void {
-    this.applyLanguage(this.getCurrentLanguage());
-  }
-
-  /**
-   * Sets the application language to English and persists the selection.
-   */
   setEnglish(): void {
-    localStorage.setItem(this.STORAGE_KEY, 'en');
-    this.applyLanguage('en');
+    this.setLanguage('en');
   }
 
-  /**
-   * Sets the application language to German and persists the selection.
-   */
   setGerman(): void {
-    localStorage.setItem(this.STORAGE_KEY, 'de');
-    this.applyLanguage('de');
+    this.setLanguage('de');
   }
 
-  /**
-   * Gets the currently selected language from localStorage.
-   * @returns The language code ('en' or 'de').
-   */
-  getCurrentLanguage(): 'en' | 'de' {
-    // Only trust known values; anything else falls back to German (main audience)
-    return localStorage.getItem(this.STORAGE_KEY) === 'en' ? 'en' : 'de';
+  private setLanguage(language: Language): void {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    this.currentLanguage.set(language);
+    this.applyLanguage(language);
   }
 
-  /**
-   * Returns whether the current language is English.
-   * @returns True if English is selected, false otherwise.
-   */
-  isCurrentlyEnglish(): boolean {
-    return this.isEnglishSubject.value;
-  }
-
-  /**
-   * Switches translations and keeps <html lang> in sync,
-   * so screen readers and search engines know the page language.
-   */
-  private applyLanguage(language: 'en' | 'de'): void {
+  /** Switches translations and <html lang>, so screen readers and search engines know the page language. */
+  private applyLanguage(language: Language): void {
     this.translate.use(language);
     this.document.documentElement.lang = language;
-    this.isEnglishSubject.next(language === 'en');
+  }
+
+  private readStoredLanguage(): Language {
+    // Only trust known values; anything else falls back to German (main audience)
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'de';
   }
 }
