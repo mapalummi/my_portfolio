@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "deploy": "bash scripts/deploy.sh",
-    "deploy:dry": "bash scripts/deploy.sh --dry-run"
+    "deploy:dry": "bash scripts/deploy.sh --dry-run",
+    "deploy:rollback": "bash scripts/deploy.sh --rollback"
   },
   "private": true,
   "dependencies": {
