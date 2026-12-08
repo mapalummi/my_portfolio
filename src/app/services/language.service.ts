@@ -14,7 +14,7 @@ export class LanguageService {
   /** Key used for storing the selected language in localStorage. */
   private readonly STORAGE_KEY = 'selectedLanguage';
   /** Subject tracking whether English is currently selected. */
-  private isEnglishSubject = new BehaviorSubject<boolean>(true);
+  private isEnglishSubject = new BehaviorSubject<boolean>(false);
   /** Observable for components to react to language changes. */
   public isEnglish$ = this.isEnglishSubject.asObservable();
   private readonly document = inject(DOCUMENT);
@@ -29,7 +29,7 @@ export class LanguageService {
   }
 
   /**
-   * Initializes the language from localStorage or defaults to English.
+   * Initializes the language from localStorage or defaults to German.
    * Sets the translation service and updates the subject.
    * @private
    */
@@ -58,8 +58,8 @@ export class LanguageService {
    * @returns The language code ('en' or 'de').
    */
   getCurrentLanguage(): 'en' | 'de' {
-    // Only trust known values; anything else in localStorage falls back to English
-    return localStorage.getItem(this.STORAGE_KEY) === 'de' ? 'de' : 'en';
+    // Only trust known values; anything else falls back to German (main audience)
+    return localStorage.getItem(this.STORAGE_KEY) === 'en' ? 'en' : 'de';
   }
 
   /**
