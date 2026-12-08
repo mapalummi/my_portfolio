@@ -33,17 +33,17 @@
       >
 
       <div class="toggle">
-        <span [class.active]="isEnglish" (click)="setEnglish()"
+        <span [class.active]="isEnglish()" (click)="setEnglish()"
           ><img
             src="./assets/icons/Toggle.png"
             alt="Sprache Englisch wählen"
           />EN</span
         >
         <label class="toggle-switch">
-          <input type="checkbox" [checked]="!isEnglish" />
+          <input type="checkbox" [checked]="!isEnglish()" />
           <span class="slider"></span>
         </label>
-        <span [class.active]="!isEnglish" (click)="setGerman()"
+        <span [class.active]="!isEnglish()" (click)="setGerman()"
           ><img
             src="./assets/icons/Toggle.png"
             alt="Sprache Deutsch wählen"

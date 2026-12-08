@@ -1,15 +1,8 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  Output,
-  EventEmitter,
-} from '@angular/core';
+import { Component, Output, EventEmitter, inject } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { SocialbarComponent } from '../main-page/hero-section/socialbar/socialbar.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../services/language.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-mobile-navbar',
@@ -35,23 +28,12 @@ import { Subscription } from 'rxjs';
     ]),
   ],
 })
-export class MobileNavbarComponent implements OnInit, OnDestroy {
-  isEnglish: boolean = true;
+export class MobileNavbarComponent {
+  private readonly languageService = inject(LanguageService);
+  readonly isEnglish = this.languageService.isEnglish;
   isOpen: boolean = true;
-  private languageSubscription: Subscription = new Subscription();
-
-  constructor(private languageService: LanguageService) {}
-  ngOnInit(): void {
-    this.languageSubscription = this.languageService.isEnglish$.subscribe(
-      (isEnglish) => (this.isEnglish = isEnglish)
-    );
-  }
 
   @Output() closeMenu = new EventEmitter<void>();
-
-  ngOnDestroy(): void {
-    this.languageSubscription.unsubscribe();
-  }
 
   setEnglish(): void {
     this.languageService.setEnglish();
