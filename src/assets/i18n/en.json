@@ -38,7 +38,6 @@
     "text2": "It's important to me that applications not only work technically, but also feel intuitive to users. Feel free to explore, try everything out - and if you have any feedback, I'd love to hear it!",
     "join": "Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.",
     "el-pollo-loco": "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
-    "da-bubble": "This App is a Slack Clone App. It revolutionizes team communication and collaboration with its intuitive interface, real-time messaging, and robust channel organization.",
     "pokedex": "A responsive, browser-based Pokédex that provides information about Pokémon using the public PokeAPI. Users can browse Pokémon cards, view detailed information, and explore their respective evolution chains.",
     "maschenzauber": "A modern, fictional WooCommerce shop for handmade crochet products. Built with WordPress and Elementor - simple, responsive, and user-friendly.",
     "athlon": "A sporty, modern fitness studio website, built with WordPress and Spectra. Featuring a clean design, fully responsive layout, and optimized for a strong online presence.",
@@ -67,17 +66,6 @@
     "headline-two": "implementation Details",
     "text-one": "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
     "text-two": "„El Pollo Loco“  is a browser-based jump'n'run game that I developed using HTML, CSS, and JavaScript. The game logic is built in an object-oriented structure and uses the canvas element for rendering and animation. Enemies, level elements, and the player character interact through simple collision detection. All game components were fully implemented in vanilla JavaScript - completely without a game engine.",
-    "info": "Duration:",
-    "time": "3 weeks",
-    "button-next": "Next Project"
-  },
-  "da-bubble": {
-    "button-back": "Go Back",
-    "title": "DABubble",
-    "headline-one": "Description",
-    "headline-two": "implementation Details",
-    "text-one": "This App is a Slack Clone App. It revolutionizes team communication and collaboration with its intuitive interface, real-time messaging, and robust channel organization.",
-    "text-two": "DABubble is a collaboratively developed Slack clone, created as part of a team project at the Developer Akademie. The application allows user registration, channel-based communication, and real-time messaging. The goal is to independently recreate all core features of Slack - including a modern UI, authentication, and data handling.",
     "info": "Duration:",
     "time": "3 weeks",
     "button-next": "Next Project"

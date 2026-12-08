@@ -89,15 +89,12 @@ my_portfolio/
 │   │   │   └── contact-section/
 │   │   ├── mobile-header/
 │   │   ├── mobile-navbar/
-│   │   ├── pages/                      # Lazy-loaded Projektseiten
-│   │   │   ├── join/
-│   │   │   ├── el-pollo-loco/
-│   │   │   ├── pokedex/
-│   │   │   └── da-bubble/              # Route derzeit auskommentiert
+│   │   ├── pages/
+│   │   │   └── project-page/           # Eine lazy-loaded Komponente für alle Projektseiten
+│   │   │       └── projects.data.ts    # Projektdaten → erzeugen Routen + "Nächstes Projekt"
 │   │   ├── privacy-policy/
 │   │   ├── services/                   # Angular Services
-│   │   │   ├── language.service.ts
-│   │   │   └── project-navigation.service.ts
+│   │   │   └── language.service.ts
 │   │   ├── shared/                     # Wiederverwendbare Components
 │   │   │   └── components/contactform/
 │   │   ├── sendMail.php                # → wird manuell in Webroot deployed
@@ -112,6 +109,7 @@ my_portfolio/
 │   │   │   └── en.json
 │   │   ├── fonts/
 │   │   └── icons/
+│   ├── styles/_mixins.scss             # Nur Mixins – in Komponenten diese importieren, nie styles.scss
 │   └── styles.scss                     # Globale Styles
 ├── angular.json
 ├── package.json

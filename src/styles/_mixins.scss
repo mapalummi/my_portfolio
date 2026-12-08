@@ -1,0 +1,91 @@
+// Shared mixins only – this file must not output CSS, so components can import it
+// without duplicating the global styles.
+
+@mixin responsive-image-size(
+  $base-size,
+  $mobile-factor: 0.7,
+  $tablet-factor: 0.85
+) {
+  width: $base-size;
+  height: auto;
+
+  @media (max-width: 768px) {
+    width: calc($base-size * $tablet-factor);
+  }
+
+  @media (max-width: 480px) {
+    width: calc($base-size * $mobile-factor);
+  }
+}
+
+@mixin image-responsive($min, $preferred, $max) {
+  width: clamp($min, $preferred, $max);
+  height: auto;
+  object-fit: cover;
+}
+
+@mixin logo-responsive($size: "sm") {
+  @if $size == "xs" {
+    width: var(--logo-size-xs);
+  } @else if $size == "sm" {
+    width: var(--logo-size-sm);
+  } @else if $size == "md" {
+    width: var(--logo-size-md);
+  } @else if $size == "lg" {
+    width: var(--logo-size-lg);
+  }
+  height: auto;
+  object-fit: contain;
+}
+
+@mixin icon-responsive($size: "sm") {
+  @if $size == "xs" {
+    width: var(--icon-size-xs);
+  } @else if $size == "sm" {
+    width: var(--icon-size-sm);
+  } @else if $size == "md" {
+    width: var(--icon-size-md);
+  } @else if $size == "lg" {
+    width: var(--icon-size-lg);
+  }
+  height: auto;
+}
+
+@mixin flex-start {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-around {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+@mixin hover-scale($scale: 1.05) {
+  transition: transform var(--transition-normal);
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+@mixin responsive-container {
+  max-width: var(--breakpoint-desktop);
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  width: 100%;
+  box-sizing: border-box;
+}
