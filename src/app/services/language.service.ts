@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
@@ -16,6 +17,7 @@ export class LanguageService {
   private isEnglishSubject = new BehaviorSubject<boolean>(true);
   /** Observable for components to react to language changes. */
   public isEnglish$ = this.isEnglishSubject.asObservable();
+  private readonly document = inject(DOCUMENT);
 
   /**
    * Creates an instance of LanguageService.
@@ -32,37 +34,32 @@ export class LanguageService {
    * @private
    */
   private initializeLanguage(): void {
-    const savedLanguage = localStorage.getItem(this.STORAGE_KEY) || 'en';
-    const isEnglish = savedLanguage === 'en';
-
-    this.translate.use(savedLanguage);
-    this.isEnglishSubject.next(isEnglish);
+    this.applyLanguage(this.getCurrentLanguage());
   }
 
   /**
    * Sets the application language to English and persists the selection.
    */
   setEnglish(): void {
-    this.translate.use('en');
     localStorage.setItem(this.STORAGE_KEY, 'en');
-    this.isEnglishSubject.next(true);
+    this.applyLanguage('en');
   }
 
   /**
    * Sets the application language to German and persists the selection.
    */
   setGerman(): void {
-    this.translate.use('de');
     localStorage.setItem(this.STORAGE_KEY, 'de');
-    this.isEnglishSubject.next(false);
+    this.applyLanguage('de');
   }
 
   /**
    * Gets the currently selected language from localStorage.
    * @returns The language code ('en' or 'de').
    */
-  getCurrentLanguage(): string {
-    return localStorage.getItem(this.STORAGE_KEY) || 'en';
+  getCurrentLanguage(): 'en' | 'de' {
+    // Only trust known values; anything else in localStorage falls back to English
+    return localStorage.getItem(this.STORAGE_KEY) === 'de' ? 'de' : 'en';
   }
 
   /**
@@ -71,5 +68,15 @@ export class LanguageService {
    */
   isCurrentlyEnglish(): boolean {
     return this.isEnglishSubject.value;
+  }
+
+  /**
+   * Switches translations and keeps <html lang> in sync,
+   * so screen readers and search engines know the page language.
+   */
+  private applyLanguage(language: 'en' | 'de'): void {
+    this.translate.use(language);
+    this.document.documentElement.lang = language;
+    this.isEnglishSubject.next(language === 'en');
   }
 }
