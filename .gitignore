@@ -47,3 +47,4 @@ rate-limit-data/
 
 # Deploy credentials
 .env.deploy
+.deploy-backups/
