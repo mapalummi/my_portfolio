@@ -34,7 +34,7 @@ als Live-Demo meiner technischen Fähigkeiten.
 ### Mehrsprachigkeit (DE/EN)
 - Implementiert mit **`@ngx-translate`** (`@ngx-translate/core` + `@ngx-translate/http-loader`)
 - Sprachdateien: `src/assets/i18n/de.json` und `src/assets/i18n/en.json`
-- `AppComponent` registriert beide Sprachen; Standard ist `'en'`
+- `AppComponent` registriert beide Sprachen; Standard ist `'de'` (Hauptzielgruppe: deutsche Kunden)
 - Beim Bearbeiten von UI-Texten immer beide JSON-Dateien pflegen
 
 ### WhatsApp Business Button
