@@ -19,13 +19,16 @@ als Live-Demo meiner technischen Fähigkeiten.
 ## Hosting & Deployment
 
 - **Hoster:** All-Inkl (Shared Hosting, PHP-fähig)
-- **Deployment:** Statischer Build (`ng build`) → Upload des `dist/`-Ordners + PHP-Dateien ins Root
+- **Deployment:** automatisch per Skript (s. unten): `ng build` → Mirror von `dist/my_portfolio/browser/` ins Webroot, danach Upload von `config.php`
 - **Hinweis:** Kein Node.js auf dem Server — Angular läuft als Client-Side SPA, PHP-Dateien werden serverseitig ausgeführt
+- **Deploy-Skript:** `npm run deploy:dry` (nur Vorschau), `npm run deploy` (Backup, Build, Upload), `npm run deploy:rollback`
+- **Zugang:** Gleiches Muster wie in `~/Documents/Programmieren/Webseiten/CLAUDE.md` → „Deployment“: eigener, auf den Website-Ordner beschränkter FTP-User, `FTP_REMOTE_DIR=/` nur mit `FTP_USER_RESTRICTED_TO_SITE=true`, Passwort nur im Schlüsselbund (`ftp-deploy:<FTP_HOST>`), nie in `.env.deploy`
 
 ## Features & Integrationen
 
 ### KI-Chatbot
-- Backend-Workflow läuft über eine selbstgehostete **n8n**-Instanz (auf Avoro VPS via Coolify)
+- **Stand 07.12.2026:** n8n-Backend eingestellt, `chat-proxy.php` und `chat-limit-proxy.php` entfernt. Die Komponente ist deaktiviert (in `main-page` auskommentiert), der Code bleibt für eine spätere Wiederaufnahme. Vor dem Reaktivieren: neues Backend bzw. neuen Proxy anlegen; `webhookUrl` zeigt noch auf das entfernte `chat-limit-proxy.php`.
+- Bisheriger Aufbau: Backend-Workflow über eine selbstgehostete **n8n**-Instanz (auf Avoro VPS via Coolify)
 - Nutzt **OpenAI Embeddings** + **Supabase Vector Store** für kontextbasierte Antworten
 - Der Chatbot wird über ein persönliches Datenblatt (Markdown) gespeist
 - n8n-Webhook empfängt Anfragen vom Angular-Frontend
@@ -41,14 +44,13 @@ als Live-Demo meiner technischen Fähigkeiten.
 - Direkter Kontakt-Button für potenzielle Kunden
 - Öffnet WhatsApp Business Chat mit vordefinierter Nachricht
 
-### PHP-Proxy & Backend-Dateien
-Diese PHP-Dateien liegen im Projekt unter `src/app/` und werden beim Deployment manuell
-in den Webroot auf All-Inkl hochgeladen, wo sie serverseitig ausgeführt werden:
-- **`chat-proxy.php`** — Leitet Chatbot-Anfragen vom Angular-Frontend an den n8n-Webhook weiter.
-  Dient als Proxy, um CORS-Probleme zu umgehen und den Webhook-Endpunkt nicht im Frontend offenzulegen.
-- **`chat-limit-proxy.php`** — Rate-Limiting / Anfragebegrenzung für den Chatbot,
-  damit die n8n-Instanz nicht überlastet wird.
-- **`sendMail.php`** — Verarbeitet das Kontaktformular und versendet E-Mails serverseitig.
+### PHP-Backend-Dateien
+Die PHP-Dateien liegen unter `src/app/`. `angular.json` kopiert alle `src/app/*.php` außer `config*.php`
+beim Build ins Root von `dist/`, das Deploy-Skript lädt sie mit hoch. Nichts davon wird manuell hochgeladen:
+- **`sendMail.php`** — Kontaktformular: Input-Validierung, Header-Injection-Schutz, Origin-Whitelist, Honeypot, Rate-Limit.
+- **`api-helpers.php`** — Gemeinsame Helfer: CORS-Guard, JSON-Antworten, Rate-Limiter (gehashte IPs in `rate-limit-data/`).
+- **`config.php`** — Secrets, gitignored, Vorlage `config.example.php`. Nicht im Build; das Deploy-Skript lädt sie separat hoch.
+- Auf dem Server bleiben bei jedem Deploy unangetastet: `.htaccess`, `config.php`, `rate-limit-data/`.
 
 **Wichtig:** Diese Dateien sind sicherheitskritisch. Bei Änderungen auf Input-Validierung,
 Rate-Limiting und das Verstecken von Endpunkten/Credentials achten.
@@ -97,9 +99,10 @@ my_portfolio/
 │   │   │   └── language.service.ts
 │   │   ├── shared/                     # Wiederverwendbare Components
 │   │   │   └── components/contactform/
-│   │   ├── sendMail.php                # → wird manuell in Webroot deployed
-│   │   ├── chat-proxy.php              # → wird manuell in Webroot deployed
-│   │   ├── chat-limit-proxy.php        # → wird manuell in Webroot deployed
+│   │   ├── sendMail.php                # → per Build nach dist/, Deploy lädt hoch
+│   │   ├── api-helpers.php             # → per Build nach dist/, Deploy lädt hoch
+│   │   ├── config.php                  # gitignored, Deploy lädt separat hoch
+│   │   ├── config.example.php          # Vorlage für config.php
 │   │   ├── app.component.ts
 │   │   ├── app.config.ts
 │   │   └── app.routes.ts
@@ -129,5 +132,5 @@ my_portfolio/
 2. **Angular 17+ Syntax:** Immer die neue Syntax verwenden, nicht die alte (z.B. `@if` statt `*ngIf`).
 3. **Keine Over-Engineering:** Das ist ein Portfolio, kein Enterprise-Projekt. Pragmatische Lösungen bevorzugen.
 4. **All-Inkl Limitierung:** Kein Node.js auf dem Server — alles was gebaut wird, muss als statischer Build deploybar sein.
-5. **Bestehende Integrationen nicht brechen:** Der Chatbot kommuniziert mit einem n8n-Webhook. Bei Änderungen an der Chatbot-Komponente sicherstellen, dass die API-Calls kompatibel bleiben.
+5. **Chatbot pausiert:** Komponente deaktiviert, Backend entfernt (s. „KI-Chatbot“). Code nicht löschen, ich will ihn eventuell wieder einbinden. Beim Reaktivieren den Proxy neu aufsetzen, nicht die alten Dateien aus der Git-Historie unverändert zurückholen.
 6. **PHP-Dateien mit Vorsicht behandeln:** Die PHP-Proxies sind sicherheitskritische Schnittstellen. Bei Änderungen immer auf Input-Sanitization, Error-Handling und das Verstecken von Endpunkten achten. Keine Credentials hardcoden.

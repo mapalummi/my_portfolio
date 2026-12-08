@@ -23,13 +23,29 @@ case "${1:-}" in
 esac
 
 [[ -f "$ENV_FILE" ]] || fail "$ENV_FILE missing – copy .env.deploy.example and fill it in."
+grep -q '^FTP_PASS=' "$ENV_FILE" \
+  && fail "$ENV_FILE contains a plaintext password. Delete the FTP_PASS line; the password lives in the Keychain."
+# Only the env file may opt in, never a variable left over in the shell
+unset FTP_USER_RESTRICTED_TO_SITE
 set -a; source "$ENV_FILE"; set +a
-: "${FTP_HOST:?FTP_HOST not set}" "${FTP_USER:?FTP_USER not set}" "${FTP_PASS:?FTP_PASS not set}"
+: "${FTP_HOST:?FTP_HOST not set}" "${FTP_USER:?FTP_USER not set}"
+
+# Same Keychain entry scheme as the global `deploy` script; asks once on first use
+load_password() {
+  local service="ftp-deploy:$FTP_HOST"
+  if ! security find-generic-password -s "$service" -a "$FTP_USER" >/dev/null 2>&1; then
+    echo "🔑 Enter the FTP password for $FTP_USER (stored in the Keychain):" >&2
+    security add-generic-password -s "$service" -a "$FTP_USER" -w || fail "Could not store the password."
+  fi
+  security find-generic-password -s "$service" -a "$FTP_USER" -w || fail "No access to the Keychain."
+}
+FTP_PASS="$(load_password)"
 
 # Guard against mirroring with --delete into the account root.
 # "/" is only allowed for an FTP user restricted to the website folder (explicit opt-in).
 [[ -n "${FTP_REMOTE_DIR:-}" ]] || fail "FTP_REMOTE_DIR not set."
-if [[ "$FTP_REMOTE_DIR" == "/" && "${FTP_USER_RESTRICTED_TO_SITE:-}" != "true" ]]; then
+# Anything made only of "/" and "." (e.g. //, /., /./) is the root as well
+if [[ -z "${FTP_REMOTE_DIR//[\/.]/}" && "${FTP_USER_RESTRICTED_TO_SITE:-}" != "true" ]]; then
   fail "FTP_REMOTE_DIR=/ needs FTP_USER_RESTRICTED_TO_SITE=true (only for an FTP user limited to the website folder)."
 fi
 
