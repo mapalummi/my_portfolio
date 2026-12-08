@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
-import { NgIf, NgForOf, NgClass, CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -27,7 +27,7 @@ interface ChatMessage {
 @Component({
   selector: 'app-chatbot',
   standalone: true,
-  imports: [NgIf, NgForOf, NgClass, CommonModule, FormsModule, TranslatePipe],
+  imports: [NgClass, FormsModule, TranslatePipe],
   templateUrl: './chatbot.component.html',
   styleUrl: './chatbot.component.scss',
 })

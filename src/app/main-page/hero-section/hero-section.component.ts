@@ -2,7 +2,7 @@ import { Component, AfterViewInit, ElementRef } from '@angular/core';
 import { SocialbarComponent } from './socialbar/socialbar.component';
 import { HeaderComponent } from '../../header/header.component';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
 import { MobileHeaderComponent } from '../../mobile-header/mobile-header.component';
 import { MobileNavbarComponent } from '../../mobile-navbar/mobile-navbar.component';
 
@@ -14,7 +14,6 @@ import { MobileNavbarComponent } from '../../mobile-navbar/mobile-navbar.compone
   selector: 'app-hero-section',
   standalone: true,
   imports: [
-    CommonModule,
     HeaderComponent,
     SocialbarComponent,
     TranslatePipe,

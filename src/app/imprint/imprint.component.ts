@@ -1,5 +1,5 @@
 import { Component, Renderer2, Inject, AfterViewInit } from '@angular/core';
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HeaderComponent } from '../header/header.component';
@@ -11,7 +11,6 @@ import { MobileNavbarComponent } from '../mobile-navbar/mobile-navbar.component'
   selector: 'app-imprint',
   standalone: true,
   imports: [
-    CommonModule,
     HeaderComponent,
     FooterComponent,
     TranslatePipe,

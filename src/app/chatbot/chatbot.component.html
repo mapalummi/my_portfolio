@@ -1,20 +1,15 @@
 <main>
   <section>
     <!-- Chat Widget Button -->
-    <!-- <button id="chat-widget-button" 
-    (click)="toggleChat()" 
-    *ngIf="!isChatOpen">
-      💬
-    </button> -->
-
-    <button
-      id="chat-widget-button"
-      [class.visible]="showButton || isChatOpen"
-      (click)="toggleChat()"
-      *ngIf="!isChatOpen"
-    >
-      💬
-    </button>
+    @if (!isChatOpen) {
+      <button
+        id="chat-widget-button"
+        [class.visible]="showButton || isChatOpen"
+        (click)="toggleChat()"
+      >
+        💬
+      </button>
+    }
 
     <!-- Chat Widget Container -->
     <div
@@ -36,34 +31,42 @@
           {{ "chatbot.greeting" | translate }}
         </p> -->
 
-        <div
-          *ngFor="let msg of messages"
-          [ngClass]="['chat-message', msg.type + '-message']"
-        >
-          <img
-            *ngIf="msg.type === 'bot'"
-            src="./assets/icons/bot-100.png"
-            class="avatar"
-            alt="Bot"
-          />
-          <div class="bubble">
-            <div *ngIf="msg.htmlContent" [innerHTML]="msg.htmlContent"></div>
-            <div *ngIf="!msg.htmlContent">{{ msg.text }}</div>
+        @for (msg of messages; track msg) {
+          <div
+            [ngClass]="['chat-message', msg.type + '-message']"
+          >
+            @if (msg.type === 'bot') {
+              <img
+                src="./assets/icons/bot-100.png"
+                class="avatar"
+                alt="Bot"
+              />
+            }
+            <div class="bubble">
+              @if (msg.htmlContent) {
+                <div [innerHTML]="msg.htmlContent"></div>
+              } @else {
+                <div>{{ msg.text }}</div>
+              }
+            </div>
+            @if (msg.type === 'user') {
+              <img
+                src="./assets/icons/kopf-100.png"
+                class="avatar"
+                alt="User"
+              />
+            }
           </div>
-          <img
-            *ngIf="msg.type === 'user'"
-            src="./assets/icons/kopf-100.png"
-            class="avatar"
-            alt="User"
-          />
-        </div>
+        }
 
-        <div *ngIf="isTyping" class="chat-message bot-message">
-          <img src="./assets/icons/bot-100.png" class="avatar" alt="Bot" />
-          <div class="bubble typing">
-            <span></span><span></span><span></span>
+        @if (isTyping) {
+          <div class="chat-message bot-message">
+            <img src="./assets/icons/bot-100.png" class="avatar" alt="Bot" />
+            <div class="bubble typing">
+              <span></span><span></span><span></span>
+            </div>
           </div>
-        </div>
+        }
       </div>
 
       <div>
