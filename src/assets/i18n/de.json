@@ -125,7 +125,10 @@
     "privacy-text-two": "zur Kenntnis genommen und willige in die darin beschriebene Verarbeitung meiner personenbezogenen Daten ein.",
     "privacy-policy": "Datenschutzerklärung",
     "privacy-error": "Bitte akzeptiere die Datenschutzerklärung.",
-    "button": "Absenden"
+    "button": "Absenden",
+    "button-sending": "Sende…",
+    "submit-error": "Deine Nachricht konnte leider nicht gesendet werden. Bitte versuche es später noch einmal oder schreib mir direkt an info@marcopalummieri.de.",
+    "submit-error-rate-limit": "Du hast gerade mehrere Nachrichten gesendet. Bitte versuche es in einer Stunde noch einmal."
   },
   "imprint": {
     "headline-one": "Impressum"

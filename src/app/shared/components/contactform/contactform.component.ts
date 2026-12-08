@@ -1,15 +1,16 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ContactSuccessDialogComponent } from '../../../contact-success-dialog/contact-success-dialog.component';
+import { ContactData, SubmitStatus } from './contactform.model';
 
-/**
- * ContactformComponent provides a contact form for users to send messages.
- * Handles form submission, validation, and displays a success dialog upon completion.
- */
+// Relative path: same origin on marcopalummieri.de and www., so no CORS preflight needed
+const SEND_MAIL_ENDPOINT = '/sendMail.php';
+const HTTP_TOO_MANY_REQUESTS = 429;
+
 @Component({
   selector: 'app-contactform',
   standalone: true,
@@ -18,68 +19,41 @@ import { ContactSuccessDialogComponent } from '../../../contact-success-dialog/c
   styleUrl: './contactform.component.scss',
 })
 export class ContactformComponent {
-  /**
-   * Creates an instance of ContactformComponent.
-   * @param dialog Service for opening dialogs.
-   */
-  constructor(private dialog: MatDialog) {}
+  private readonly http = inject(HttpClient);
+  private readonly dialog = inject(MatDialog);
 
-  /** Injected HttpClient for making HTTP requests. */
-  http = inject(HttpClient);
-
-  /** Stores the contact form data. */
-  contactData = {
+  contactData: ContactData = {
     name: '',
     email: '',
     message: '',
     privacyAccepted: false,
-    /** Honeypot: stays empty for humans, bots tend to fill it. Checked in sendMail.php. */
     website: '',
   };
 
-  /** If true, disables live mail sending and only shows the success dialog. */
-  mailTest = false; // Set to false for live mode!
+  readonly status = signal<SubmitStatus>('idle');
 
-  /** Configuration for the HTTP POST request to send the contact form data. */
-  post = {
-    endPoint: 'https://marcopalummieri.de/sendMail.php',
-    body: (payload: any) => JSON.stringify(payload),
-    options: {
-      headers: {
-        'Content-Type': 'text/plain',
-        responseType: 'text',
+  onSubmit(ngForm: NgForm): void {
+    if (!ngForm.form.valid || this.status() === 'sending') return;
+
+    this.status.set('sending');
+    this.http.post(SEND_MAIL_ENDPOINT, this.contactData).subscribe({
+      next: () => {
+        this.status.set('idle');
+        ngForm.resetForm();
+        this.openSuccessDialog();
       },
-    },
-  };
+      error: (error: HttpErrorResponse) => {
+        this.status.set(
+          error.status === HTTP_TOO_MANY_REQUESTS ? 'rate-limited' : 'error',
+        );
+      },
+    });
+  }
 
-  /**
-   * Handles the form submission event.
-   * Sends the contact data via HTTP POST if not in test mode, otherwise only shows the success dialog.
-   * @param ngForm The NgForm instance representing the contact form.
-   */
-  onSubmit(ngForm: NgForm) {
-    if (ngForm.submitted && ngForm.form.valid && !this.mailTest) {
-      this.http
-        .post(this.post.endPoint, this.post.body(this.contactData))
-        .subscribe({
-          next: (response) => {
-            ngForm.resetForm();
-            this.dialog.open(ContactSuccessDialogComponent, {
-              width: '350px',
-              panelClass: 'custom-dialog-container',
-            });
-          },
-          error: (error) => {
-            console.error(error);
-          },
-          complete: () => console.info('send post complete'),
-        });
-    } else if (ngForm.submitted && ngForm.form.valid && this.mailTest) {
-      ngForm.resetForm();
-      this.dialog.open(ContactSuccessDialogComponent, {
-        width: '350px',
-        panelClass: 'custom-dialog-container',
-      });
-    }
+  private openSuccessDialog(): void {
+    this.dialog.open(ContactSuccessDialogComponent, {
+      width: '350px',
+      panelClass: 'custom-dialog-container',
+    });
   }
 }

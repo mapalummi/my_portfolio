@@ -125,7 +125,10 @@
     "privacy-text-two": "and agree to the processing of my data as outlined.",
     "privacy-policy": "Privacy Policy",
     "privacy-error": "Please accept the privacy policy",
-    "button": "Send"
+    "button": "Send",
+    "button-sending": "Sending…",
+    "submit-error": "Sorry, your message couldn't be sent. Please try again later or email me directly at info@marcopalummieri.de.",
+    "submit-error-rate-limit": "You've just sent several messages. Please try again in an hour."
   },
   "imprint": {
     "headline-one": "Imprint"
