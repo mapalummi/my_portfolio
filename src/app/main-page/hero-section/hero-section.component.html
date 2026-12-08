@@ -8,16 +8,19 @@
   />
 
   <div class="page-container">
-    <app-header *ngIf="!isMobileMenuOpen"></app-header>
+    @if (!isMobileMenuOpen) {
+      <app-header></app-header>
+    }
 
     <!-- Header in mobiler Ansicht -->
     <app-mobile-header (toggleMenu)="toggleMobileMenu()"></app-mobile-header>
 
     <!-- Navbar in mobiler Ansicht -->
-    <app-mobile-navbar
-      *ngIf="isMobileMenuOpen"
-      (closeMenu)="isMobileMenuOpen = false"
-    ></app-mobile-navbar>
+    @if (isMobileMenuOpen) {
+      <app-mobile-navbar
+        (closeMenu)="isMobileMenuOpen = false"
+      ></app-mobile-navbar>
+    }
 
     <div class="hero-content">
       <app-socialbar class="socialbar-left"></app-socialbar>

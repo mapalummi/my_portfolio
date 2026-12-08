@@ -1,12 +1,15 @@
 <div class="privacy-container">
-  <app-header *ngIf="!isMobileMenuOpen"></app-header>
+  @if (!isMobileMenuOpen) {
+    <app-header></app-header>
+  }
 
   <app-mobile-header (toggleMenu)="toggleMobileMenu()"></app-mobile-header>
 
-  <app-mobile-navbar
-    *ngIf="isMobileMenuOpen"
-    (closeMenu)="isMobileMenuOpen = false"
-  ></app-mobile-navbar>
+  @if (isMobileMenuOpen) {
+    <app-mobile-navbar
+      (closeMenu)="isMobileMenuOpen = false"
+    ></app-mobile-navbar>
+  }
 
   <div class="main-content">
     <div class="content-card">

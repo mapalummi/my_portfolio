@@ -10,12 +10,11 @@ import { SocialbarComponent } from '../main-page/hero-section/socialbar/socialba
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../services/language.service';
 import { Subscription } from 'rxjs';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-mobile-navbar',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, SocialbarComponent],
+  imports: [TranslatePipe, SocialbarComponent],
   templateUrl: './mobile-navbar.component.html',
   styleUrl: './mobile-navbar.component.scss',
   animations: [
