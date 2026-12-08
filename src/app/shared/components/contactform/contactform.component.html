@@ -37,13 +37,11 @@
         pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
       />
 
-      <!-- NEU -->
       @if (!email.valid && contactData.email && email.dirty && email.touched) {
       <span class="error-message-mail">
         {{ "contactform.mail-error-two" | translate }}
       </span>
       }
-      <!-- NEU -->
     </label>
 
     <label for="message" [class.error-label]="!message.valid && message.touched"
@@ -96,25 +94,29 @@
     }}</span>
     }
 
-    <!-- ALT -->
-    <!-- <button
-      class="submit-button"
-      type="submit"
-      [disabled]="!contactData.privacyAccepted"
-    >
-      {{ "contactform.button" | translate }}
-    </button> -->
-    <!-- ALT -->
-
     <div class="submit-row">
       <ng-content></ng-content>
       <button
         class="submit-button"
         type="submit"
-        [disabled]="!contactForm.form.valid"
+        [disabled]="!contactForm.form.valid || status() === 'sending'"
       >
-        {{ "contactform.button" | translate }}
+        {{
+          (status() === "sending" ? "contactform.button-sending" : "contactform.button")
+            | translate
+        }}
       </button>
     </div>
+
+    @if (status() === "error" || status() === "rate-limited") {
+    <p class="error-message submit-error" role="alert">
+      {{
+        (status() === "rate-limited"
+          ? "contactform.submit-error-rate-limit"
+          : "contactform.submit-error"
+        ) | translate
+      }}
+    </p>
+    }
   </form>
 </div>

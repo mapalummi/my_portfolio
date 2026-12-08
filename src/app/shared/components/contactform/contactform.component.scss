@@ -220,6 +220,11 @@ form {
   width: 100%;
 }
 
+.submit-error {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
 // Hidden from humans but still in the DOM, so bots fill it in
 .honeypot {
   position: absolute;
