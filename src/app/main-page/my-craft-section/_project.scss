@@ -1,6 +1,5 @@
 .join-project,
 .pollo-loco-project,
-.da-bubble-project,
 .pokedex-project,
 .wp-project {
   flex: 1;
@@ -20,7 +19,6 @@
 }
 
 .pollo-loco-project,
-.da-bubble-project,
 .pokedex-project,
 .wp-project {
   position: relative;
@@ -200,7 +198,6 @@ a.details-button {
 @media (max-width: 1024px) {
   .join-project,
   .pollo-loco-project,
-  .da-bubble-project,
   .pokedex-project,
   .wp-project {
     padding-bottom: 2rem;
@@ -248,7 +245,6 @@ a.details-button {
 @media (max-width: 576px) {
   .join-project,
   .pollo-loco-project,
-  .da-bubble-project,
   .pokedex-project,
   .wp-project {
     max-width: 100%;
@@ -295,7 +291,6 @@ a.details-button {
 @media (max-width: 430px) {
   .join-project,
   .pollo-loco-project,
-  .da-bubble-project,
   .pokedex-project,
   .wp-project {
     margin-bottom: 24px;

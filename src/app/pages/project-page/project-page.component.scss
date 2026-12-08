@@ -1,4 +1,4 @@
-@import "./../../../styles.scss";
+@import "../../../styles/mixins";
 @import "./buttons";
 @import "./sticker";
 
@@ -151,8 +151,55 @@ h2 {
     align-items: flex-end;
   }
 
+  .back-button {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    gap: 12px;
+    cursor: pointer;
+    margin-left: -50px;
+
+    @media (max-width: 1460px) {
+      margin-left: 0;
+    }
+
+    @media (max-width: 800px) {
+      margin-left: -40px;
+    }
+
+    @media (max-width: 768px) {
+      margin-left: -20px;
+    }
+
+    @media (max-width: 536px) {
+      font-size: 15px;
+      font-weight: lighter;
+      margin-left: 0;
+    }
+
+    img {
+      width: 30px;
+
+      @media (max-width: 536px) {
+        width: 24px;
+      }
+    }
+
+    a {
+      color: black;
+      text-decoration: none;
+
+      &:hover {
+        color: #1073ea;
+      }
+    }
+  }
+
   .underline-image {
-    width: clamp(120px, 20vw, 310px);
+    width: clamp(40px, 15vw, 100px);
     height: clamp(10px, 3vw, 20px);
     margin-bottom: 24px;
     animation: pulseUnderline 4s ease-in-out infinite;
@@ -160,6 +207,11 @@ h2 {
     @media (max-width: 925px) {
       margin-bottom: 8px;
     }
+  }
+
+  // Long titles (e.g. "El Pollo Loco") get a wider underline
+  .underline-image--wide {
+    width: clamp(150px, 30vw, 380px);
   }
 
   @keyframes pulseUnderline {
@@ -179,7 +231,6 @@ h2 {
 
   .text-section {
     max-width: 450px;
-    // font-size: clamp(14px, 2vw, 18px);
 
     @media (max-width: 800px) {
       max-width: 90%;
@@ -209,6 +260,7 @@ h2 {
 
       @media (max-width: 1000px) {
         max-width: 90%;
+        font-size: 15px;
       }
 
       @media (max-width: 800px) {
@@ -262,5 +314,112 @@ h2 {
     width: 100%;
     max-width: 600px;
     border-radius: 24px;
+  }
+
+  .sticker-image {
+    position: absolute;
+    top: 35%;
+    right: -50px;
+    width: 150px;
+    height: auto;
+    opacity: 1;
+    pointer-events: none;
+
+    @media (max-width: 1280px) {
+      width: 120px;
+      right: -30px;
+    }
+
+    @media (max-width: 800px) {
+      display: none;
+    }
+  }
+
+  .project-buttons {
+    display: flex;
+    justify-content: center;
+    align-self: flex-end;
+    margin-top: 32px;
+    gap: 30px;
+
+    @media (max-width: 800px) {
+      margin-bottom: 28px;
+    }
+  }
+
+  .right-section-button {
+    width: 140px;
+    height: 40px;
+    @include flex-center;
+    padding: 12px 24px;
+    border: 1px solid white;
+    box-shadow: 0px 5px 0px rgb(255, 255, 255);
+    background: transparent;
+    color: white;
+    border-radius: 24px;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      box-shadow: none;
+      transform: translateY(5px);
+      background-color: #1073ea;
+    }
+
+    @media (max-width: 536px) {
+      width: 120px;
+    }
+  }
+
+  .next-button {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    gap: 12px;
+    cursor: pointer;
+    margin-right: -50px;
+
+    @media (max-width: 1460px) {
+      margin-right: 0;
+    }
+
+    @media (max-width: 800px) {
+      margin-right: -40px;
+    }
+
+    @media (max-width: 768px) {
+      margin-right: -20px;
+    }
+
+    @media (max-width: 536px) {
+      font-size: 16px;
+      font-weight: lighter;
+      margin-right: 0;
+      margin-bottom: 34px;
+    }
+
+    img {
+      width: 30px;
+
+      @media (max-width: 536px) {
+        width: 24px;
+      }
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+
+      &:hover {
+        color: #24dd80;
+      }
+    }
   }
 }
