@@ -22,7 +22,7 @@ als Live-Demo meiner technischen Fähigkeiten.
 - **Deployment:** automatisch per Skript (s. unten): `ng build` → Mirror von `dist/my_portfolio/browser/` ins Webroot, danach Upload von `config.php`
 - **Hinweis:** Kein Node.js auf dem Server — Angular läuft als Client-Side SPA, PHP-Dateien werden serverseitig ausgeführt
 - **Deploy-Skript:** `npm run deploy:dry` (nur Vorschau), `npm run deploy` (Backup, Build, Upload), `npm run deploy:rollback`
-- **Zugang:** Gleiches Muster wie in `~/Documents/Programmieren/Webseiten/CLAUDE.md` → „Deployment“: eigener, auf den Website-Ordner beschränkter FTP-User, `FTP_REMOTE_DIR=/` nur mit `FTP_USER_RESTRICTED_TO_SITE=true`, Passwort nur im Schlüsselbund (`ftp-deploy:<FTP_HOST>`), nie in `.env.deploy`
+- **Zugang:** Gleiches Muster wie in `~/Documents/02_Projekte/Webseiten/CLAUDE.md` → „Deployment“: eigener, auf den Website-Ordner beschränkter FTP-User, `FTP_REMOTE_DIR=/` nur mit `FTP_USER_RESTRICTED_TO_SITE=true`, Passwort nur im Schlüsselbund (`ftp-deploy:<FTP_HOST>`), nie in `.env.deploy`
 
 ## Features & Integrationen
 
