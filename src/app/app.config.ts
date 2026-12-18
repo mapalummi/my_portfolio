@@ -3,8 +3,10 @@ import {
   provideRouter,
   withPreloading,
   PreloadAllModules,
+  TitleStrategy,
 } from '@angular/router';
 import { routes } from './app.routes';
+import { SeoTitleStrategy } from './services/seo-title.strategy';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -18,6 +20,7 @@ const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withPreloading(PreloadAllModules)),
+    { provide: TitleStrategy, useExisting: SeoTitleStrategy },
     provideHttpClient(),
     provideTranslateService({
       loader: {

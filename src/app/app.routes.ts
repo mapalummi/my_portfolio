@@ -5,6 +5,7 @@ import { PROJECT_ID_ROUTE_KEY, PROJECTS } from './pages/project-page/projects.da
 // One route per project, all rendered by the same lazy-loaded page component
 const projectRoutes: Routes = PROJECTS.map((project) => ({
   path: project.path,
+  title: `${project.title} – Marco Palummieri`,
   loadComponent: () =>
     import('./pages/project-page/project-page.component').then(
       (m) => m.ProjectPageComponent,
@@ -17,11 +18,13 @@ export const routes: Routes = [
   ...projectRoutes,
   {
     path: 'imprint',
+    title: 'Impressum – Marco Palummieri',
     loadComponent: () =>
       import('./imprint/imprint.component').then((m) => m.ImprintComponent),
   },
   {
     path: 'privacyPolicy',
+    title: 'Datenschutzerklärung – Marco Palummieri',
     loadComponent: () =>
       import('./privacy-policy/privacy-policy.component').then(
         (m) => m.PrivacyPolicyComponent,

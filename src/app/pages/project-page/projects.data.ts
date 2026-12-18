@@ -9,7 +9,10 @@ const CSS: TechStackItem = { name: 'CSS', icon: `${ICONS}/CSS.png`, alt: 'CSS st
 const HTML: TechStackItem = { name: 'HTML', icon: `${ICONS}/HTML.png`, alt: 'HTML programming language logo' };
 const JAVASCRIPT: TechStackItem = { name: 'JavaScript', icon: `${ICONS}/JavaScript.png`, alt: 'JavaScript programming language logo' };
 
-/** Order defines the "next project" sequence. */
+/**
+ * Order defines the "next project" sequence.
+ * When adding or renaming a project, update src/sitemap.xml too.
+ */
 export const PROJECTS: Project[] = [
   {
     id: 'join',
