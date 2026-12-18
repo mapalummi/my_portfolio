@@ -122,7 +122,10 @@
     "headline-one": "Impressum"
   },
   "privacy-policy": {
-    "headline-1": "Datenschutzerklärung"
+    "headline-1": "Datenschutzerklärung",
+    "loading": "Die Datenschutzerklärung wird geladen …",
+    "load-error": "Die Datenschutzerklärung konnte gerade nicht geladen werden.",
+    "load-error-link": "Direkt bei der IT-Recht Kanzlei öffnen"
   },
   "footer": {
     "link-one": "Impressum",
