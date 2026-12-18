@@ -125,7 +125,8 @@
     "headline-1": "Privacy Policy"
   },
   "footer": {
-    "link-one": "Legal Notice"
+    "link-one": "Legal Notice",
+    "ad-label": "Ad"
   },
   "contact-success-dialog": {
     "headline-one": "Hello",

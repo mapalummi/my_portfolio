@@ -198,10 +198,35 @@ footer {
   filter: brightness(0.9);
 }
 
-.allinkl-footer-badge img {
-  height: 42px;
-  width: auto;
-  filter: brightness(0.9);
+// Only the image is dimmed here, so the ad label stays readable
+.allinkl-footer-badge {
+  position: relative;
+  opacity: 1;
+  text-decoration: none;
+
+  img {
+    height: 42px;
+    width: auto;
+    filter: brightness(0.9);
+    opacity: 0.65;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover img {
+    opacity: 1;
+  }
+}
+
+// Out of flow, so the badge stays vertically aligned with the other seals
+.ad-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 2px;
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1.2;
 }
 
 // ===================
