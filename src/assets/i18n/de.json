@@ -125,7 +125,8 @@
     "headline-1": "Datenschutzerklärung"
   },
   "footer": {
-    "link-one": "Impressum"
+    "link-one": "Impressum",
+    "ad-label": "Anzeige"
   },
   "contact-success-dialog": {
     "headline-one": "Hallo",
