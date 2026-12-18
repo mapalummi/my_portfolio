@@ -122,7 +122,10 @@
     "headline-one": "Imprint"
   },
   "privacy-policy": {
-    "headline-1": "Privacy Policy"
+    "headline-1": "Privacy Policy",
+    "loading": "Loading the privacy policy …",
+    "load-error": "The privacy policy could not be loaded right now.",
+    "load-error-link": "Open it directly at IT-Recht Kanzlei (in German)"
   },
   "footer": {
     "link-one": "Legal Notice",

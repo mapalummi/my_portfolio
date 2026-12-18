@@ -84,83 +84,107 @@ h1 {
   background-clip: text;
 }
 
-h2 {
-  color: #555;
-  font-size: clamp(0.9rem, 3vw, 1.8rem);
-  margin-top: 2.5rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid #1aa8b4;
-  padding-bottom: 0.5rem;
-}
+// Fetched markup has no scoping attributes, so emulated encapsulation needs ::ng-deep here
+.legal-text ::ng-deep {
+  h2 {
+    color: #555;
+    font-size: clamp(0.9rem, 3vw, 1.8rem);
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #1aa8b4;
+    padding-bottom: 0.5rem;
+  }
 
-h3 {
-  color: #666;
-  font-size: clamp(0.9rem, 3vw, 1.4rem);
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  position: relative;
-}
+  h3 {
+    color: #666;
+    font-size: clamp(0.9rem, 3vw, 1.4rem);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
 
-h3::before {
-  content: "";
-  position: absolute;
-  left: -1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 1.2rem;
-  background: linear-gradient(45deg, #1073ea 0%, #24dd80 100%);
-  border-radius: 2px;
+  h3::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 1.2rem;
+    background: linear-gradient(45deg, #1073ea 0%, #24dd80 100%);
+    border-radius: 2px;
 
-  @media (max-width: 350px) {
-    left: -0.5rem;
+    @media (max-width: 350px) {
+      left: -0.5rem;
+    }
+  }
+
+  h4 {
+    color: #777;
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    text-align: justify;
+
+    @media (max-width: 350px) {
+      font-size: 0.8rem;
+    }
+  }
+
+  ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+
+  li {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+
+    @media (max-width: 350px) {
+      font-size: 0.8rem;
+    }
+  }
+
+  a {
+    color: #181828;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+  }
+
+  a:hover {
+    color: #24dd80;
+    text-decoration: underline;
+  }
+
+  // Copyright note of IT-Recht Kanzlei; Angular's sanitizer strips its inline styles
+  > div:last-child {
+    margin-top: 4rem;
+    font-size: 12px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-h4 {
-  color: #777;
-  font-size: clamp(0.9rem, 3vw, 1.2rem);
-  margin-top: 1.5rem;
-  margin-bottom: 0.8rem;
-  font-weight: 600;
-}
-
-p {
+p[role] {
   color: #666;
   line-height: 1.7;
-  margin-bottom: 1.2rem;
-  text-align: justify;
 
-  @media (max-width: 350px) {
-    font-size: 0.8rem;
+  a {
+    color: #181828;
+    text-decoration: underline;
   }
-}
-
-ul {
-  margin: 1rem 0;
-  padding-left: 1.5rem;
-}
-
-li {
-  color: #666;
-  line-height: 1.6;
-  margin-bottom: 0.8rem;
-
-  @media (max-width: 350px) {
-    font-size: 0.8rem;
-  }
-}
-
-a {
-  color: #181828;
-  text-decoration: none;
-  transition: color 0.3s ease;
-  font-weight: 500;
-}
-
-a:hover {
-  color: #24dd80;
-  text-decoration: underline;
 }
 
 // .back-button-container {
