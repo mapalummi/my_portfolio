@@ -119,7 +119,10 @@
     "submit-error-rate-limit": "You've just sent several messages. Please try again in an hour."
   },
   "imprint": {
-    "headline-one": "Imprint"
+    "headline-one": "Imprint",
+    "credits-headline": "Image credits",
+    "credits-photo-by": "Photo by",
+    "credits-on": "on"
   },
   "privacy-policy": {
     "headline-1": "Privacy Policy",
