@@ -111,6 +111,11 @@ a:hover {
   text-decoration: underline;
 }
 
+// No hover on touch devices, so inline links need a permanent cue
+.image-credits a {
+  text-decoration: underline;
+}
+
 // .back-button-container {
 //   margin-top: 2rem;
 //   text-align: center;
